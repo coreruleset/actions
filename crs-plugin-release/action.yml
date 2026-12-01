@@ -1,0 +1,39 @@
+---
+name: crs-plugin-release
+description: Uploads a CRS plugin release's source archives as assets and attests them with build provenance
+
+inputs:
+  tag:
+    description: Release tag whose archives are attested
+    required: false
+    default: ${{ github.event.release.tag_name }}
+  github_token:
+    description: Token used to download the source archives and upload them to the release
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  attestation-url:
+    description: URL of the attestation
+    value: ${{ steps.attest.outputs.attestation-url }}
+
+runs:
+  using: composite
+  steps:
+    - name: Upload the source archives as release assets
+      id: download
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github_token }}
+        TAG: ${{ inputs.tag }}
+        REPO: ${{ github.repository }}
+      run: |
+        set -euo pipefail
+        dir=$("$GITHUB_ACTION_PATH/upload-archives.sh" "$TAG" "$REPO" "$RUNNER_TEMP/crs-plugin-release")
+        echo "dir=$dir" >> "$GITHUB_OUTPUT"
+
+    - name: Attest build provenance
+      id: attest
+      uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # pin@v4.2.2
+      with:
+        subject-path: ${{ steps.download.outputs.dir }}/*

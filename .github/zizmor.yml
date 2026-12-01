@@ -1,0 +1,12 @@
+---
+rules:
+  # The wrappers reach their own action with a checkout at job.workflow_sha
+  # plus `uses: ./.crs-actions/<action>` (see AGENTS.md). zizmor suggests the
+  # `$/<action>` self-repository syntax instead, which would drop the checkout,
+  # but actionlint rejects it until https://github.com/rhysd/actionlint/issues/711
+  # is fixed. Switch to `$/` and delete this once actionlint accepts it.
+  self-repository:
+    ignore:
+      - crs-plugin-integration.yaml
+      - crs-plugin-lint.yaml
+      - crs-plugin-release.yaml

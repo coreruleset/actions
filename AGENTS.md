@@ -6,7 +6,8 @@ reads it too — keep the guidance here rather than splitting it per tool.
 ## What this is
 
 A monorepo of reusable **composite GitHub Actions** for the `coreruleset` org, one per top-level
-directory (`check-label/`, `crs-plugin-lint/`, `crs-plugin-test/`, `install-go-ftw/`). Each is
+directory (`check-label/`, `crs-plugin-lint/`, `crs-plugin-release/`, `crs-plugin-test/`,
+`install-go-ftw/`). Each is
 versioned and released independently as a tag `{dir-name}-v{major.minor.patch}`, by release-please.
 
 `crs-plugin-test` and `crs-plugin-lint` are copies of
@@ -104,7 +105,9 @@ the wrapper releases the action. `crs-plugin-test` does this with
 
 ## Reusable workflow wrappers
 
-`.github/workflows/crs-plugin-*.yaml` are `workflow_call` workflows that exist only to own a matrix.
+`.github/workflows/crs-plugin-*.yaml` are `workflow_call` workflows that exist to own a matrix, or,
+for `crs-plugin-release.yaml`, because its path is the signer identity that `gh attestation verify
+--signer-workflow` pins. Renaming that file breaks every consumer's verification command.
 Two rules keep them from rotting:
 
 - They must live directly in `.github/workflows` — subdirectories are not supported — so they cannot
