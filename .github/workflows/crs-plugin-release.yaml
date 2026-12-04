@@ -12,7 +12,9 @@ permissions: {}
 jobs:
   attest:
     runs-on: ubuntu-latest
-    # a called workflow cannot raise these: the caller's job has to grant them
+    # a called workflow cannot raise these: the caller's job has to grant them.
+    # contents: write uploads the archives as release assets, so the attested
+    # bytes stay downloadable (generated archives keep contents, not bytes)
     permissions:
       contents: write
       id-token: write
