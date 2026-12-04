@@ -207,23 +207,20 @@ reusable workflow in `.github/workflows/` owns the matrix and calls the action.
 directly in `.github/workflows`, so these cannot sit in the action's own directory. Name them
 `<action>-*.yaml` to keep the pairing obvious, and keep them thin: matrix, inputs, and nothing else.
 
-A relative `uses: ./…` inside a reusable workflow resolves against the **caller's** repository, not
-this one. To reach its own action, a wrapper checks this repository out at the ref the caller pinned:
+A relative `uses: ./…` inside a reusable workflow resolves against the **caller's** checkout, not
+this repository. Wrappers reach their own action with the
+[self-repository syntax](https://github.blog/changelog/2026-07-01-reference-same-repository-actions-with-self-repository-syntax/)
+instead, which resolves to this repository at the commit that is running, so the action always matches
+the ref the caller pinned, with no checkout:
 
 ```yaml
-      - uses: actions/checkout@<sha> # pin@v7.0.1
-        with:
-          repository: ${{ job.workflow_repository }}
-          ref: ${{ job.workflow_sha }}
-          path: .crs-actions
-          persist-credentials: false
-
-      - uses: ./.crs-actions/crs-plugin-test
+      - uses: $/crs-plugin-test
 ```
 
-`job.workflow_sha` is the commit of the workflow file defining the job, so the action always matches
-the ref the caller pinned — no second version to keep in step. actionlint's bundled context schema
-does not know these two properties yet; the ignore in `.github/actionlint.yaml` is scoped to them.
+A step that runs one of this repository's scripts (`run:` rather than `uses:`) still needs the files
+on disk: check out `${{ job.workflow_repository }}` at `${{ job.workflow_sha }}`, the commit of the
+workflow file defining the job. actionlint's bundled context schema does not know these two
+properties yet; the ignore in `.github/actionlint.yaml` is scoped to them.
 
 ## Notes
 

@@ -8,3 +8,7 @@ paths:
       # bundled context schema has not caught up:
       # https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
       - 'property "workflow_(repository|sha)" is not defined in object type'
+      # `uses: $/<action>` is GitHub's self-repository syntax (July 2026), which
+      # actionlint 1.7.12 does not parse yet:
+      # https://github.blog/changelog/2026-07-01-reference-same-repository-actions-with-self-repository-syntax/
+      - 'specifying action "\$/[^"]+" in invalid format because ref is missing'
