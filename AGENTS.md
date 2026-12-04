@@ -109,12 +109,14 @@ Two rules keep them from rotting:
 
 - They must live directly in `.github/workflows` — subdirectories are not supported — so they cannot
   sit next to the action they wrap. The `<action>-*` filename is the only thing pairing them.
-- A relative `uses: ./…` inside them resolves against the **caller's** repository. They reach their
-  own action by checking this repo out at `${{ job.workflow_sha }}` (with
-  `${{ job.workflow_repository }}`) into `.crs-actions/` first, so the action always matches the ref
-  the caller pinned. Do not replace this with a hardcoded sha — that reintroduces a second version to
-  keep in step. actionlint does not know these two `job` properties yet; `.github/actionlint.yaml`
-  ignores exactly that message for these files.
+- A relative `uses: ./…` inside them resolves against the **caller's** checkout. They reach their
+  own action with `uses: $/<action>` (self-repository syntax), which resolves to this repo at the
+  commit that is running, so the action always matches the ref the caller pinned. zizmor's
+  `self-repository` audit enforces this. Do not replace it with a hardcoded sha — that reintroduces a
+  second version to keep in step.
+- A `run:` step that needs this repo's scripts still checks it out at `${{ job.workflow_sha }}`
+  (with `${{ job.workflow_repository }}`). actionlint does not know these two `job` properties yet;
+  `.github/actionlint.yaml` ignores exactly that message for these files.
 
 Keep wrappers thin. Anything with logic belongs in the action, where the tests are.
 - `actionlint` does not validate `action.yml`. A syntax error there only shows up as a zizmor
