@@ -65,16 +65,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check out the actions repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pin@v7.0.1
-        with:
-          repository: ${{ job.workflow_repository }}
-          ref: ${{ job.workflow_sha }}
-          path: .crs-actions
-          persist-credentials: false
-
+      # $/ is this workflow's own repository at the commit that is running, so
+      # the action always matches the ref the caller pinned
       - name: Run plugin tests
-        uses: ./.crs-actions/crs-plugin-test
+        uses: $/crs-plugin-test
         with:
           backend: ${{ matrix.backend }}
           crs-ref: ${{ matrix.crs-ref }}
