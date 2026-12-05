@@ -17,8 +17,8 @@ set -euo pipefail
 
 usage="usage: upload-archives.sh <tag> <owner/repo> <dir>"
 tag=${1:-}
-repo=${2:?$usage}
-dir=${3:?$usage}
+repo=${2:?${usage}}
+dir=${3:?${usage}}
 
 if [ -z "${tag}" ]; then
   echo "::error::No release tag. Call this from a workflow triggered on 'release: published', or pass 'tag'." >&2
@@ -35,7 +35,7 @@ shopt -s nullglob
 zips=("${dir}"/*.zip)
 tars=("${dir}"/*.tar.gz)
 all=("${dir}"/*)
-# the attest step takes everything in $dir, so anything else here would be attested too
+# the attest step takes everything in ${dir}, so anything else here would be attested too
 if [ ${#zips[@]} -ne 1 ] || [ ${#tars[@]} -ne 1 ] || [ ${#all[@]} -ne 2 ]; then
   echo "::error::Expected one .zip and one .tar.gz in ${dir}, found: ${all[*]##*/}" >&2
   exit 1

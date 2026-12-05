@@ -4,7 +4,7 @@
 # releases have to be attested through this file, not the action directly.
 name: CRS plugin release
 
-on:                    # yamllint disable-line rule:truthy
+on:
   workflow_call:
 
 permissions: {}
