@@ -1,6 +1,7 @@
 {
   "check-label": "1.0.0",
   "crs-plugin-lint": "4.0.0",
+  "crs-plugin-release": "0.0.0",
   "crs-plugin-test": "4.0.0",
   "install-go-ftw": "1.0.0"
 }

@@ -16,6 +16,13 @@
         ".github/workflows/crs-plugin-lint.yaml"
       ]
     },
+    "crs-plugin-release": {
+      "component": "crs-plugin-release",
+      "paths": [
+        "crs-plugin-release",
+        ".github/workflows/crs-plugin-release.yaml"
+      ]
+    },
     "crs-plugin-test": {
       "component": "crs-plugin-test",
       "paths": [

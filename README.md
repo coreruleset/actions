@@ -7,13 +7,16 @@ action lives in its own top-level directory and is versioned independently.
 | ------ | ------------ |
 | [`check-label`](check-label/) | Fails the job unless the pull request carries one of the required labels |
 | [`crs-plugin-lint`](crs-plugin-lint/) | Lints a CRS plugin's rule files and regression tests |
+| [`crs-plugin-release`](crs-plugin-release/) | Uploads a CRS plugin release's source archives as assets and attests them with build provenance |
 | [`crs-plugin-test`](crs-plugin-test/) | Runs a CRS plugin's go-ftw regression tests against ModSecurity |
 | [`install-go-ftw`](install-go-ftw/) | Downloads the go-ftw binary for the runner's architecture, with retries |
 
-Two reusable workflows wrap the plugin actions so plugin repositories keep a one line caller:
-[`crs-plugin-integration.yaml`](.github/workflows/crs-plugin-integration.yaml) and
-[`crs-plugin-lint.yaml`](.github/workflows/crs-plugin-lint.yaml). They exist because a matrix and a
-second job cannot go in a composite action — see [Reusable workflows](#reusable-workflows) below.
+Reusable workflows wrap the plugin actions so plugin repositories keep a one line caller:
+[`crs-plugin-integration.yaml`](.github/workflows/crs-plugin-integration.yaml),
+[`crs-plugin-lint.yaml`](.github/workflows/crs-plugin-lint.yaml) and
+[`crs-plugin-release.yaml`](.github/workflows/crs-plugin-release.yaml). The first two exist because a
+matrix and a second job cannot go in a composite action — see [Reusable workflows](#reusable-workflows)
+below. The release workflow exists because its path is what verifying an attestation pins.
 
 ## Migrating from crs-plugin-test-action
 

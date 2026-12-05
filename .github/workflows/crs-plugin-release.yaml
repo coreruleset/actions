@@ -1,0 +1,27 @@
+---
+# Reusable workflow wrapping ../../crs-plugin-release. Its path is part of what
+# a consumer verifies (`gh attestation verify --signer-workflow`), so plugin
+# releases have to be attested through this file, not the action directly.
+name: CRS plugin release
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  attest:
+    runs-on: ubuntu-latest
+    # a called workflow cannot raise these: the caller's job has to grant them.
+    # contents: write uploads the archives as release assets, so the attested
+    # bytes stay downloadable (generated archives keep contents, not bytes)
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+
+    steps:
+      # $/ is this workflow's own repository at the commit that is running, so
+      # the action always matches the ref the caller pinned
+      - name: Attest the release archives
+        uses: $/crs-plugin-release
