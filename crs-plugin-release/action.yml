@@ -29,8 +29,8 @@ runs:
         REPO: ${{ github.repository }}
       run: |
         set -euo pipefail
-        dir=$("$GITHUB_ACTION_PATH/upload-archives.sh" "$TAG" "$REPO" "$RUNNER_TEMP/crs-plugin-release")
-        echo "dir=$dir" >> "$GITHUB_OUTPUT"
+        dir=$("${GITHUB_ACTION_PATH}/upload-archives.sh" "${TAG}" "${REPO}" "${RUNNER_TEMP}/crs-plugin-release")
+        echo "dir=${dir}" >> "${GITHUB_OUTPUT}"
 
     - name: Attest build provenance
       id: attest

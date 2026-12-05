@@ -20,24 +20,24 @@ tag=${1:-}
 repo=${2:?$usage}
 dir=${3:?$usage}
 
-if [ -z "$tag" ]; then
+if [ -z "${tag}" ]; then
   echo "::error::No release tag. Call this from a workflow triggered on 'release: published', or pass 'tag'." >&2
   exit 1
 fi
 
-mkdir -p "$dir"
+mkdir -p "${dir}"
 
 for format in zip tar.gz; do
-  gh release download -R "$repo" --archive "$format" -D "$dir" -- "$tag"
+  gh release download -R "${repo}" --archive "${format}" -D "${dir}" -- "${tag}"
 done
 
 shopt -s nullglob
-zips=("$dir"/*.zip)
-tars=("$dir"/*.tar.gz)
-all=("$dir"/*)
+zips=("${dir}"/*.zip)
+tars=("${dir}"/*.tar.gz)
+all=("${dir}"/*)
 # the attest step takes everything in $dir, so anything else here would be attested too
 if [ ${#zips[@]} -ne 1 ] || [ ${#tars[@]} -ne 1 ] || [ ${#all[@]} -ne 2 ]; then
-  echo "::error::Expected one .zip and one .tar.gz in $dir, found: ${all[*]##*/}" >&2
+  echo "::error::Expected one .zip and one .tar.gz in ${dir}, found: ${all[*]##*/}" >&2
   exit 1
 fi
 
@@ -47,9 +47,9 @@ gzip -t "${tars[0]}"
 
 # --clobber so a re-run of a failed job replaces what an earlier attempt uploaded;
 # -- so a tag can never be read as an option
-if ! gh release upload -R "$repo" --clobber -- "$tag" "${all[@]}"; then
-  echo "::error::Could not upload the archives to release $tag. With immutable releases enabled, assets cannot be added after publishing." >&2
+if ! gh release upload -R "${repo}" --clobber -- "${tag}" "${all[@]}"; then
+  echo "::error::Could not upload the archives to release ${tag}. With immutable releases enabled, assets cannot be added after publishing." >&2
   exit 1
 fi
 
-echo "$dir"
+echo "${dir}"
